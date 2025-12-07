@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h5 mb-3">
+      {% if mode == "edit" %}✏️ Editar libro{% else %}➕ Agregar libro{% endif %}
+    </h1>
+
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Título *</label>
+          <input name="title" class="form-control" value="{{ book.title or '' }}" required>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <label class="form-label">Autor *</label>
+          <input name="author" class="form-control" value="{{ book.author or '' }}" required>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label">Año</label>
+          <input name="year" class="form-control" value="{{ book.year or '' }}" inputmode="numeric">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">ISBN</label>
+          <input name="isbn" class="form-control" value="{{ book.isbn or '' }}">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Descripción</label>
+          <textarea name="description" class="form-control" rows="4">{{ book.description or '' }}</textarea>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <a class="btn btn-secondary" href="{{ url_for('web.index') }}">Cancelar</a>
+          <button class="btn btn-primary" type="submit">
+            {% if mode == "edit" %}Guardar cambios{% else %}Crear libro{% endif %}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

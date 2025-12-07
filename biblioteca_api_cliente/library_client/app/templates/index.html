@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h4 m-0">Libros</h1>
+  <span class="badge text-bg-light border">Total: {{ books|length }}</span>
+</div>
+
+{% if not books %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p class="mb-0 text-muted">No hay libros todavía. Agrega el primero 👇</p>
+    </div>
+  </div>
+{% else %}
+  <div class="row g-3">
+    {% for b in books %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100 hover-lift">
+          <div class="card-body">
+            <div class="d-flex justify-content-between gap-2">
+              <h2 class="h6 mb-1">{{ b.title }}</h2>
+              <span class="badge text-bg-secondary">#{{ b.id }}</span>
+            </div>
+            <div class="text-muted small mb-2">{{ b.author }}{% if b.year %} • {{ b.year }}{% endif %}</div>
+            {% if b.description %}
+              <p class="small mb-3 clamp-3">{{ b.description }}</p>
+            {% else %}
+              <p class="small mb-3 text-muted">Sin descripción</p>
+            {% endif %}
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary btn-sm" href="{{ url_for('web.detail', book_id=b.id) }}">Ver</a>
+              <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('web.edit_form', book_id=b.id) }}">Editar</a>
+              <form method="post" action="{{ url_for('web.delete_book', book_id=b.id) }}" class="ms-auto"
+                    onsubmit="return confirm('¿Eliminar este libro?');">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

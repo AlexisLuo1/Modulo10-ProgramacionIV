@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h1 class="h4 mb-1">{{ book.title }}</h1>
+        <div class="text-muted">{{ book.author }}{% if book.year %} • {{ book.year }}{% endif %}</div>
+      </div>
+      <span class="badge text-bg-secondary">#{{ book.id }}</span>
+    </div>
+
+    <hr>
+
+    <dl class="row mb-0">
+      <dt class="col-sm-3">ISBN</dt>
+      <dd class="col-sm-9">{{ book.isbn or "—" }}</dd>
+
+      <dt class="col-sm-3">Descripción</dt>
+      <dd class="col-sm-9">{{ book.description or "—" }}</dd>
+    </dl>
+
+    <div class="d-flex gap-2 mt-3">
+      <a class="btn btn-secondary btn-sm" href="{{ url_for('web.index') }}">← Volver</a>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('web.edit_form', book_id=book.id) }}">Editar</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
